@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  back:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - "./backend:/backendindocker"
+    container_name: tut_backend
+  front:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - "./frontend:/frontendindocker"
+    container_name: tut_frontend 
+  db:
+    image: mysql:latest
+    # mysql:5.7
+    # command: 
+      #  - mysqld --character-set-server=utf8 --collation-server=utf8_unicode_ci
+    env_file: .env
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3307:3306"
