@@ -5,7 +5,7 @@ import Carousel from './components/CarouselVue.vue';
 
 <template>
   <Carousel>
-   <router-view></router-view>
+    <router-view></router-view>
   </Carousel>
  
 </template>

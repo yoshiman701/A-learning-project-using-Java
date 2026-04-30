@@ -6,8 +6,10 @@ import {
 import { isAuthenticated } from '../common/common';
 import JavaTestPage from '../pages/JavaTestPage.vue';
 import JavaVehiclePage from '../pages/JavaVehiclePage.vue';
+import MainVue from '../pages/MainVue.vue';
 
 const routes: Array<RouteRecordRaw> = [
+  { path: '/', component: MainVue },
   { path: '/javatest', component: JavaTestPage },
   { path: '/javavehicle', component: JavaVehiclePage },
 ];
