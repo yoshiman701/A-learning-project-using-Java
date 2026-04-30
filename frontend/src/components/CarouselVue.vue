@@ -7,6 +7,9 @@ const routerTocustomerjava = () => {
 const routerTojavavehicle = () => {
   router.push({ path: '/javavehicle' });
 };
+const routerToMainvue = () => {
+  router.push({ path: '/' });
+};
 
 </script>
 <template>
@@ -14,6 +17,12 @@ const routerTojavavehicle = () => {
     <v-layout>
       <v-navigation-drawer expand-on-hover rail>
         <v-list density="compact" nav>
+          <v-list-item
+            @click="routerToMainvue()"
+            prepend-icon="mdi-application-outline"
+            title="java"
+            value="starrB"
+          ></v-list-item>
           <v-list-item
             @click="routerTocustomerjava()"
             prepend-icon="mdi-language-java"
