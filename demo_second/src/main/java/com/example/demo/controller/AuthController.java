@@ -2,11 +2,8 @@ package com.example.demo.controller;
 
 
 import java.util.Collection;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,7 +13,6 @@ import org.springframework.security.authentication.LockedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,7 +24,6 @@ import com.example.demo.request.LoginRequest;
 import com.example.demo.service.AuthService;
 import com.example.demo.utils.JwtTokenProvider;
 
-import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.Cookie;
 
 
@@ -139,12 +134,10 @@ public class AuthController {
                 //     System.out.println("-------------");
                 // }
                 
-                System.err.println("------AuthCont-------");
                 authorities.stream().map(GrantedAuthority::getAuthority).forEach(role -> {System.err.println(role);});
                 System.err.println(username);
                 System.err.println(password);
                 System.err.println(authorities);
-                System.err.println("------AuthCont-------");
                 // ここで必要な情報を取得できます
             }
             //
