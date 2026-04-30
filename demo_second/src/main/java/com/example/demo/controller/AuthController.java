@@ -48,9 +48,6 @@ public class AuthController {
         //return ResponseEntity.ok().body("ログインしました");
 
         try {
-            System.err.println("------UserLoginStart-------");
-            System.err.println(loginRequest.getName());
-            System.err.println(loginRequest.getPassword());
             // ログインに成功したかどうか
             Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -107,9 +104,6 @@ public class AuthController {
         //return ResponseEntity.ok().body("ログインしました");
 
         try {
-            System.err.println("------UserLoginStart-------");
-            System.err.println(loginRequest.getName());
-            System.err.println(loginRequest.getPassword());
             // ログインに成功したかどうか
             Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -128,11 +122,6 @@ public class AuthController {
                 String username = userDetails.getUsername();
                 String password = userDetails.getPassword();
                 Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
-                // for (GrantedAuthority authority : authorities) {
-                //     System.out.println("-------------");
-                //     System.out.println(authority);
-                //     System.out.println("-------------");
-                // }
                 
                 authorities.stream().map(GrantedAuthority::getAuthority).forEach(role -> {System.err.println(role);});
                 System.err.println(username);

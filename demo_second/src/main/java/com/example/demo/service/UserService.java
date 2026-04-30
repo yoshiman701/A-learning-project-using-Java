@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +36,7 @@ public class UserService {
     
     @Transactional
     public User updateUser(User user) {
-        User existUser = userRepository.findById(user.getId()).orElseThrow();
+        User existUser = userRepository.findById(Objects.requireNonNull(user.getId())).orElseThrow();
         existUser.setName(user.getName());
         if (user.getPassword() != null) {
              PasswordEncoder encoder = new BCryptPasswordEncoder();
@@ -67,7 +68,7 @@ public class UserService {
 
     @Transactional
     public Optional<User> getUsertById(Long id) {
-        return userRepository.findById(id);
+        return userRepository.findById(Objects.requireNonNull(id));
     }
 
     @Transactional
@@ -77,7 +78,7 @@ public class UserService {
 
     @Transactional
     public void deleteUser(Long id) {
-        userRepository.deleteById(id);
+        userRepository.deleteById(Objects.requireNonNull(id));
     }
 }
 
